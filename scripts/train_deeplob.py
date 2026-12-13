@@ -38,7 +38,7 @@ def main():
     model = DeepLOB()
     print(f"device: {device}, parameters: {sum(q.numel() for q in model.parameters())}")
     trainer = Trainer(
-        model, torch.optim.Adam(model.parameters(), lr=args.lr, eps=1.0),  # as in the paper
+        model, torch.optim.Adam(model.parameters(), lr=args.lr),  # as in the paper
         device, f"results/deeplob_k{args.horizon}_seed{args.seed}.pt")
     trainer.fit(train_dl, val_dl, args.epochs)
 
